@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MADI'S PAINT — Professional Painting Services</title>
+  <meta name="description" content="Professional painting services by Madi Danjo. Residential, commercial, and decorative painting in The Gambia. Quality work, affordable pricing.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #2b2b2b;
+      background: #faf6f1;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== COLOR PALETTE ===== */
+    :root {
+      --deep-blue: #1a3a5c;
+      --terracotta: #c8553d;
+      --cream: #faf6f1;
+      --off-white: #f0e9df;
+      --accent: #e8922f;
+      --dark: #1e1e1e;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    .navbar.scrolled {
+      background: rgba(26, 58, 92, 0.97);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      color: #fff;
+      letter-spacing: 2px;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-links a:hover::after { width: 100%; }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      z-index: 101;
+    }
+    .hamburger span {
+      width: 28px;
+      height: 3px;
+      background: #fff;
+      border-radius: 3px;
+      transition: 0.3s;
+    }
+
+    /* ===== HERO — FULL IMPACT ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    /* Background image slideshow */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-bg-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+    }
+    .hero-bg-slide.active { opacity: 1; }
+    .hero-bg-slide:nth-child(1) { background-image: url('images/colorful-wall.jpg'); }
+    .hero-bg-slide:nth-child(2) { background-image: url('images/paint-bucket-brushes.jpg'); }
+    .hero-bg-slide:nth-child(3) { background-image: url('images/wall-painting-colors.jpg'); }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(26, 58, 92, 0.88) 0%, rgba(15, 41, 64, 0.75) 50%, rgba(200, 85, 61, 0.3) 100%);
+      z-index: 1;
+    }
+
+    .hero-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 7rem 2rem 4rem;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      position: relative;
+      z-index: 3;
+    }
+
+    .hero-text { animation: fadeInUp 1s ease; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(232, 146, 47, 0.2);
+      border: 1px solid rgba(232, 146, 47, 0.4);
+      color: var(--accent);
+      padding: 0.4rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 8vw, 6.5rem);
+      color: #fff;
+      line-height: 0.95;
+      letter-spacing: 4px;
+      margin-bottom: 1rem;
+    }
+    .hero-title .paint-word {
+      color: var(--accent);
+      position: relative;
+      display: inline-block;
+    }
+    .hero-title .paint-word::after {
+      content: '';
+      position: absolute;
+      bottom: 5px;
+      left: -5px;
+      right: -5px;
+      height: 12px;
+      background: rgba(200, 85, 61, 0.4);
+      z-index: -1;
+      border-radius: 2px;
+      transform: skewX(-5deg);
+    }
+    .hero-tagline {
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 1rem;
+      font-weight: 300;
+      letter-spacing: 1px;
+    }
+    .hero-quote {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 2.5rem;
+      max-width: 480px;
+      line-height: 1.7;
+      font-style: italic;
+    }
+    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.8rem;
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--terracotta);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(200, 85, 61, 0.5);
+    }
+    .btn-primary:hover { background: #b84a35; box-shadow: 0 8px 30px rgba(200, 85, 61, 0.6); }
+    .btn-secondary {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.3);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-whatsapp { background: #25d366; color: #fff; box-shadow: 0 4px 15px rgba(37,211,102,0.3); }
+    .btn-whatsapp:hover { background: #1fba59; box-shadow: 0 6px 25px rgba(37,211,102,0.4); }
+    .btn-call { background: var(--terracotta); color: #fff; box-shadow: 0 4px 15px rgba(200,85,61,0.3); }
+    .btn-call:hover { background: #b84a35; }
+
+    /* Hero profile photo */
+    .hero-profile {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: fadeInRight 1s ease 0.3s both;
+    }
+    .hero-profile-frame {
+      width: 320px;
+      height: 320px;
+      border-radius: 30px;
+      overflow: hidden;
+      border: 4px solid rgba(232, 146, 47, 0.5);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+      transform: rotate(3deg);
+      transition: transform 0.4s;
+    }
+    .hero-profile-frame:hover { transform: rotate(0deg) scale(1.03); }
+    .hero-profile-frame img { width: 100%; height: 100%; object-fit: cover; }
+    /* Floating paint elements */
+    .hero-profile::before {
+      content: '🎨';
+      position: absolute;
+      top: -15px;
+      right: -10px;
+      font-size: 2.5rem;
+      animation: float 3s ease-in-out infinite;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+    }
+    .hero-profile::after {
+      content: '🖌️';
+      position: absolute;
+      bottom: -10px;
+      left: 0px;
+      font-size: 2.2rem;
+      animation: float 3s ease-in-out infinite 1.5s;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+    }
+
+    /* Hero scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      text-align: center;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: fadeInUp 1s ease 1.5s both;
+    }
+    .scroll-hint .arrow {
+      display: block;
+      margin-top: 0.5rem;
+      font-size: 1.2rem;
+      animation: bounce 2s infinite;
+    }
+
+    /* Paint stroke wave */
+    .paint-stroke {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      z-index: 4;
+    }
+
+    /* ===== SHOWCASE — THE CREATIVE GALLERY ===== */
+    .showcase {
+      padding: 5rem 2rem;
+      background: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .showcase .section-container { max-width: 1200px; margin: 0 auto; }
+    .showcase-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .showcase-header h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 3.5rem);
+      color: var(--deep-blue);
+      letter-spacing: 3px;
+    }
+    .showcase-header .accent-line {
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--terracotta), var(--accent));
+      margin: 0.8rem auto 1rem;
+      border-radius: 2px;
+    }
+    .showcase-header p {
+      color: #888;
+      font-size: 1.05rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* Masonry-style gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto;
+      gap: 1.2rem;
+    }
+    .gallery-item {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+    .gallery-item:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s;
+    }
+    .gallery-item:hover img { transform: scale(1.1); }
+
+    /* Different sizes for visual interest */
+    .gallery-item:nth-child(1) { grid-row: span 2; }
+    .gallery-item:nth-child(1) img { height: 100%; min-height: 420px; }
+    .gallery-item:nth-child(2) img { height: 200px; }
+    .gallery-item:nth-child(3) img { height: 200px; }
+    .gallery-item:nth-child(4) img { height: 200px; }
+    .gallery-item:nth-child(5) { grid-column: span 2; }
+    .gallery-item:nth-child(5) img { height: 250px; }
+
+    /* Overlay label on gallery items */
+    .gallery-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 2rem 1.2rem 1.2rem;
+      background: linear-gradient(transparent, rgba(0,0,0,0.7));
+      color: #fff;
+      transform: translateY(100%);
+      transition: transform 0.4s;
+    }
+    .gallery-item:hover .gallery-label { transform: translateY(0); }
+    .gallery-label h4 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+    }
+    .gallery-label p {
+      font-size: 0.8rem;
+      opacity: 0.8;
+      margin-top: 0.2rem;
+    }
+
+    /* Big statement text */
+    .showcase-statement {
+      text-align: center;
+      margin-top: 3rem;
+      padding: 2rem;
+    }
+    .showcase-statement p {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      color: var(--deep-blue);
+      letter-spacing: 2px;
+      line-height: 1.3;
+    }
+    .showcase-statement p span { color: var(--terracotta); }
+
+    /* ===== SECTION COMMON ===== */
+    section { padding: 5rem 2rem; }
+    .section-container { max-width: 1100px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .section-header h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3rem);
+      color: var(--deep-blue);
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+    }
+    .section-header .accent-line {
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--terracotta), var(--accent));
+      margin: 0 auto 1rem;
+      border-radius: 2px;
+    }
+    .section-header p {
+      color: #666;
+      max-width: 550px;
+      margin: 0 auto;
+      font-size: 1rem;
+    }
+
+    /* ===== ABOUT ===== */
+    .about { background: var(--off-white); position: relative; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .about-image-wrapper { position: relative; }
+    .about-image-card {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    }
+    .about-image-card img { width: 100%; height: 380px; object-fit: cover; }
+    .about-image-wrapper::before {
+      content: '';
+      position: absolute;
+      top: -15px;
+      left: -15px;
+      right: 15px;
+      bottom: 15px;
+      border: 3px solid var(--accent);
+      border-radius: 20px;
+      z-index: -1;
+    }
+    /* Stats overlay on about image */
+    .about-stats {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      background: var(--terracotta);
+      color: #fff;
+      padding: 1.2rem 1.5rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(200, 85, 61, 0.3);
+      text-align: center;
+    }
+    .about-stats .stat-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      line-height: 1;
+    }
+    .about-stats .stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.9;
+    }
+
+    .about-content h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      color: var(--deep-blue);
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+    }
+    .about-content p {
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .about-tag {
+      background: rgba(200, 85, 61, 0.1);
+      color: var(--terracotta);
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* ===== SERVICES ===== */
+    .services { background: #fff; position: relative; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--cream);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--terracotta), var(--accent));
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+      background: #fff;
+    }
+    .service-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+    .service-card h4 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      color: var(--deep-blue);
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+    .service-card p { color: #777; font-size: 0.9rem; line-height: 1.6; }
+
+    /* ===== PARALLAX BANNER ===== */
+    .parallax-banner {
+      position: relative;
+      height: 350px;
+      background-image: url('images/painting-process.jpg');
+      background-attachment: fixed;
+      background-position: center;
+      background-size: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .parallax-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(26, 58, 92, 0.85), rgba(200, 85, 61, 0.6));
+    }
+    .parallax-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: #fff;
+      padding: 2rem;
+    }
+    .parallax-content h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      letter-spacing: 3px;
+      margin-bottom: 0.5rem;
+    }
+    .parallax-content p {
+      font-size: 1.1rem;
+      opacity: 0.85;
+      max-width: 500px;
+      margin: 0 auto 1.5rem;
+    }
+
+    /* ===== WHY CHOOSE US ===== */
+    .why-us {
+      background: linear-gradient(135deg, var(--deep-blue) 0%, #0f2940 100%);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .why-us::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(232,146,47,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .why-us .section-header h2 { color: #fff; }
+    .why-us .section-header p { color: rgba(255,255,255,0.6); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+    }
+    .why-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      transition: transform 0.3s, background 0.3s;
+    }
+    .why-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255,255,255,0.1);
+    }
+    .why-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+    .why-card h4 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+    .why-card p { color: rgba(255,255,255,0.6); font-size: 0.9rem; line-height: 1.6; }
+
+    /* ===== CONTACT ===== */
+    .contact {
+      background: var(--off-white);
+      position: relative;
+    }
+    .contact-content {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+    .contact-content > p {
+      color: #666;
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+    }
+    .contact-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: center;
+    }
+    .contact-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .contact-btn:hover { transform: translateY(-2px); }
+    .contact-btn .icon { font-size: 1.3rem; }
+    .contact-divider { color: #999; font-size: 0.9rem; margin: 0.5rem 0; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 2.5rem 2rem;
+    }
+    footer .footer-brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      color: #fff;
+      letter-spacing: 2px;
+      margin-bottom: 0.3rem;
+    }
+    footer .footer-brand span { color: var(--accent); }
+    footer .footer-painter { font-size: 0.85rem; margin-bottom: 0.5rem; color: rgba(255,255,255,0.4); }
+    footer .footer-copy { font-size: 0.8rem; }
+    footer .footer-dev { font-size: 0.75rem; margin-top: 0.5rem; color: rgba(255,255,255,0.35); }
+    footer .dev-link { color: var(--accent); font-weight: 600; }
+    footer .dev-link:hover { text-decoration: underline; }
+
+    /* ===== FLOATING WHATSAPP ===== */
+    .float-wa {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 60px;
+      height: 60px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      z-index: 99;
+      transition: transform 0.3s, box-shadow 0.3s;
+      animation: pulse 2s infinite;
+    }
+    .float-wa:hover { transform: scale(1.1); box-shadow: 0 6px 30px rgba(37,211,102,0.5); }
+
+    /* ===== SCROLL ANIMATIONS ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .fade-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-left.visible { opacity: 1; transform: translateX(0); }
+    .fade-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ===== KEYFRAMES ===== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(5deg); }
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+      50% { box-shadow: 0 4px 30px rgba(37,211,102,0.6); }
+      100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+    }
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(8px); }
+      60% { transform: translateY(4px); }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 7rem;
+      }
+      .hero-text { order: 2; }
+      .hero-profile { order: 1; }
+      .hero-profile-frame { width: 240px; height: 240px; }
+      .hero-quote { margin: 0 auto 2rem; }
+      .hero-buttons { justify-content: center; }
+      .about-grid { grid-template-columns: 1fr; text-align: center; }
+      .about-image-wrapper { max-width: 380px; margin: 0 auto; }
+      .about-image-wrapper::before { display: none; }
+      .about-stats { right: 10px; bottom: -15px; }
+      .about-tags { justify-content: center; }
+      .gallery { grid-template-columns: 1fr 1fr; }
+      .gallery-item:nth-child(1) { grid-row: span 1; }
+      .gallery-item:nth-child(1) img { min-height: 200px; }
+      .gallery-item:nth-child(5) { grid-column: span 2; }
+      .parallax-banner { background-attachment: scroll; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        inset: 0;
+        background: rgba(26, 58, 92, 0.98);
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        z-index: 100;
+      }
+      .nav-links.open a { font-size: 1.3rem; }
+      .hamburger { display: flex; }
+      .hero-buttons { flex-direction: column; align-items: center; }
+      .btn { width: 100%; max-width: 280px; justify-content: center; }
+      section { padding: 3.5rem 1.2rem; }
+      .services-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+      .service-card { padding: 1.5rem 1rem; }
+      .gallery { grid-template-columns: 1fr; gap: 1rem; }
+      .gallery-item:nth-child(5) { grid-column: span 1; }
+      .gallery-item img, .gallery-item:nth-child(1) img,
+      .gallery-item:nth-child(5) img { height: 220px !important; min-height: unset !important; }
+      .gallery-label { transform: translateY(0); }
+      .contact-row { flex-direction: column; align-items: center; }
+      .contact-btn { width: 100%; max-width: 300px; justify-content: center; }
+      .parallax-banner { height: 280px; }
+      .scroll-hint { display: none; }
+    }
+
+    @media (max-width: 380px) {
+      .services-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">MADI'S <span>PAINT</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#showcase" onclick="closeMenu()">Our Work</a></li>
+      <li><a href="#about" onclick="closeMenu()">About</a></li>
+      <li><a href="#services" onclick="closeMenu()">Services</a></li>
+      <li><a href="#why" onclick="closeMenu()">Why Us</a></li>
+      <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ===== HERO — FULL SCREEN WITH SLIDESHOW ===== -->
+  <section class="hero" id="hero">
+    <!-- Background slideshow -->
+    <div class="hero-bg">
+      <div class="hero-bg-slide active"></div>
+      <div class="hero-bg-slide"></div>
+      <div class="hero-bg-slide"></div>
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-container">
+      <div class="hero-text">
+        <div class="hero-badge">Professional Painting Services</div>
+        <h1 class="hero-title">
+          MADI'S<br><span class="paint-word">PAINT</span>
+        </h1>
+        <p class="hero-tagline">Bringing color and life to every space.</p>
+        <p class="hero-quote">"If it can be painted, Madi paints it." — From homes to offices, floors to fences, we deliver quality finishes across The Gambia.</p>
+        <div class="hero-buttons">
+          <a href="tel:+2207497820" class="btn btn-primary">📞 Call Now: 749 7820</a>
+          <a href="https://wa.me/2207497820" target="_blank" class="btn btn-secondary">💬 WhatsApp Us</a>
+        </div>
+      </div>
+      <div class="hero-profile">
+        <div class="hero-profile-frame">
+          <img src="madi profile.jpg" alt="Madi Danjo — Professional Painter">
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      Scroll to explore
+      <span class="arrow">↓</span>
+    </div>
+
+    <svg class="paint-stroke" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0,120 C180,40 360,90 540,50 C720,10 900,80 1080,35 C1200,5 1350,60 1440,30 L1440,120 Z" fill="#ffffff"/>
+    </svg>
+  </section>
+
+  <!-- ===== CREATIVE SHOWCASE — PAINTING GALLERY ===== -->
+  <section class="showcase" id="showcase">
+    <div class="section-container">
+      <div class="showcase-header">
+        <h2>THE ART OF PAINTING</h2>
+        <div class="accent-line"></div>
+        <p>Every wall tells a story. Every color brings a space to life.</p>
+      </div>
+
+      <div class="gallery">
+        <!-- Large feature image -->
+        <div class="gallery-item fade-left">
+          <img src="images/paint-bucket-brushes.jpg" alt="Paint bucket with brushes">
+          <div class="gallery-label">
+            <h4>Tools of the Trade</h4>
+            <p>Brushes, buckets, and the best paints</p>
+          </div>
+        </div>
+        <!-- Top right -->
+        <div class="gallery-item fade-in">
+          <img src="images/colorful-wall.jpg" alt="Colorful painted walls">
+          <div class="gallery-label">
+            <h4>Bold Colors</h4>
+            <p>Transforming spaces with vibrant palettes</p>
+          </div>
+        </div>
+        <!-- Middle right -->
+        <div class="gallery-item fade-right">
+          <img src="images/paint-brushes.jpg" alt="Paint brushes and supplies">
+          <div class="gallery-label">
+            <h4>Quality Materials</h4>
+            <p>Only the best paints and tools</p>
+          </div>
+        </div>
+        <!-- Bottom left -->
+        <div class="gallery-item fade-in">
+          <img src="images/interior-room.jpg" alt="Beautifully painted interior">
+          <div class="gallery-label">
+            <h4>Stunning Interiors</h4>
+            <p>Rooms that feel like home</p>
+          </div>
+        </div>
+        <!-- Bottom wide -->
+        <div class="gallery-item fade-in">
+          <img src="images/colorful-paint-wall.jpg" alt="Colorful painted walls with green, red, orange, blue">
+          <div class="gallery-label">
+            <h4>Vibrant Colors</h4>
+            <p>Beautiful walls in every shade imaginable</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="showcase-statement fade-in">
+        <p>"WE DON'T JUST PAINT WALLS — <span>WE TRANSFORM SPACES</span>"</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about">
+    <div class="section-container">
+      <div class="about-grid">
+        <div class="about-image-wrapper fade-left">
+          <div class="about-image-card">
+            <img src="madi profile.jpg" alt="Madi Danjo — Professional Painter">
+          </div>
+          <div class="about-stats">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Commitment</div>
+          </div>
+        </div>
+        <div class="about-content fade-right">
+          <h3>MEET MADI DANJO</h3>
+          <p>Madi Danjo is a skilled and reliable professional painter with a passion for transforming spaces. Whether it's a family home, a busy office, or a rental property, Madi brings the same dedication and attention to detail to every job.</p>
+          <p>Known for his quality workmanship and friendly approach, Madi handles everything from interior walls and ceilings to exterior facades, concrete floors, and decorative finishes. No job is too big or too small — if it needs paint, Madi is your man.</p>
+          <div class="about-tags">
+            <span class="about-tag">Interior Painting</span>
+            <span class="about-tag">Exterior Painting</span>
+            <span class="about-tag">Decorative Finishes</span>
+            <span class="about-tag">Commercial</span>
+            <span class="about-tag">Residential</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section class="services" id="services">
+    <div class="section-container">
+      <div class="section-header">
+        <h2>WHAT WE PAINT</h2>
+        <div class="accent-line"></div>
+        <p>From floor to ceiling, inside and out — we paint it all with precision and care.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card fade-in">
+          <span class="service-icon">🏠</span>
+          <h4>RESIDENTIAL HOMES</h4>
+          <p>Interior and exterior painting for houses of all sizes. Fresh colors, clean lines.</p>
+        </div>
+        <div class="service-card fade-in">
+          <span class="service-icon">🏢</span>
+          <h4>COMMERCIAL BUILDINGS</h4>
+          <p>Offices, shops, and commercial spaces. Professional finish for professional spaces.</p>
+        </div>
+        <div class="service-card fade-in">
+          <span class="service-icon">🏘️</span>
+          <h4>APARTMENTS & RENTALS</h4>
+          <p>Quick turnaround painting for rental units and apartment complexes.</p>
+        </div>
+        <div class="service-card fade-in">
+          <span class="service-icon">🪟</span>
+          <h4>WALLS, CEILINGS & TRIM</h4>
+          <p>Walls, ceilings, trim, doors, window frames — every detail covered.</p>
+        </div>
+        <div class="service-card fade-in">
+          <span class="service-icon">🏗️</span>
+          <h4>FLOORS & CONCRETE</h4>
+          <p>Durable coatings for concrete floors, driveways, and industrial surfaces.</p>
+        </div>
+        <div class="service-card fade-in">
+          <span class="service-icon">🎨</span>
+          <h4>DECORATIVE FINISHES</h4>
+          <p>Custom designs, accent walls, textures, and creative paint effects.</p>
+        </div>
+        <div class="service-card fade-in">
+          <span class="service-icon">🚧</span>
+          <h4>FENCES & GATES</h4>
+          <p>Metal and wood fences, gates, railings — protected and refreshed.</p>
+        </div>
+        <div class="service-card fade-in">
+          <span class="service-icon">✨</span>
+          <h4>ANY SURFACE</h4>
+          <p>If it can be painted, Madi paints it. Just call and ask!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PARALLAX BANNER ===== -->
+  <div class="parallax-banner">
+    <div class="parallax-content fade-in">
+      <h2>READY TO TRANSFORM YOUR SPACE?</h2>
+      <p>One call is all it takes. Let's bring color and life to your walls.</p>
+      <a href="tel:+2207497820" class="btn btn-primary">📞 Call Madi Now</a>
+    </div>
+  </div>
+
+  <!-- ===== WHY CHOOSE US ===== -->
+  <section class="why-us" id="why">
+    <div class="section-container">
+      <div class="section-header">
+        <h2>WHY CHOOSE MADI'S PAINT</h2>
+        <div class="accent-line"></div>
+        <p>Here's what makes working with us different.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card fade-in">
+          <span class="why-icon">⭐</span>
+          <h4>QUALITY WORK</h4>
+          <p>Clean lines, smooth finishes, and attention to every detail. We take pride in our craft.</p>
+        </div>
+        <div class="why-card fade-in">
+          <span class="why-icon">💰</span>
+          <h4>AFFORDABLE PRICING</h4>
+          <p>Fair and honest pricing with no hidden costs. Quality painting that fits your budget.</p>
+        </div>
+        <div class="why-card fade-in">
+          <span class="why-icon">⏰</span>
+          <h4>RELIABLE & ON-TIME</h4>
+          <p>We show up when we say we will and finish on schedule. Your time matters to us.</p>
+        </div>
+        <div class="why-card fade-in">
+          <span class="why-icon">🏗️</span>
+          <h4>ANY SURFACE, ANY BUILDING</h4>
+          <p>Homes, offices, floors, fences — no job is too big or too small for our team.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact" id="contact">
+    <div class="section-container">
+      <div class="section-header">
+        <h2>GET IN TOUCH</h2>
+        <div class="accent-line"></div>
+        <p>Ready to transform your space? Call or WhatsApp anytime — we'd love to hear from you.</p>
+      </div>
+      <div class="contact-content">
+        <p>📍 Serving The Gambia &nbsp;|&nbsp; Available 7 days a week</p>
+        <div class="contact-buttons">
+          <div class="contact-row">
+            <a href="tel:+2207497820" class="contact-btn btn-call">
+              <span class="icon">📞</span> Call +220 749 7820
+            </a>
+            <a href="https://wa.me/2207497820" target="_blank" class="contact-btn btn-whatsapp">
+              <span class="icon">💬</span> WhatsApp 749 7820
+            </a>
+          </div>
+          <span class="contact-divider">or</span>
+          <div class="contact-row">
+            <a href="tel:+2206837255" class="contact-btn btn-call">
+              <span class="icon">📞</span> Call +220 683 7255
+            </a>
+            <a href="https://wa.me/2206837255" target="_blank" class="contact-btn btn-whatsapp">
+              <span class="icon">💬</span> WhatsApp 683 7255
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">MADI'S <span>PAINT</span></div>
+    <p class="footer-painter">Painter: Madi Danjo</p>
+    <p class="footer-copy">&copy; 2025 Madi's Paint. All rights reserved.</p>
+    <p class="footer-dev">Developed by <a href="https://wa.me/19124801070" target="_blank" rel="noopener" class="dev-link">Karlang Diate</a></p>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <a href="https://wa.me/2207497820" target="_blank" class="float-wa" title="Chat on WhatsApp">💬</a>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Mobile menu
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+    function closeMenu() {
+      document.getElementById('navLinks').classList.remove('open');
+    }
+
+    // Hero background slideshow
+    const slides = document.querySelectorAll('.hero-bg-slide');
+    let currentSlide = 0;
+    setInterval(() => {
+      slides[currentSlide].classList.remove('active');
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide].classList.add('active');
+    }, 4000);
+
+    // Scroll animations
+    const animatedEls = document.querySelectorAll('.fade-in, .fade-left, .fade-right');
+    const observerOptions = { threshold: 0.12, rootMargin: '0px 0px -40px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          // Stagger animation for sibling elements
+          const delay = Array.from(entry.target.parentElement.children)
+            .filter(el => el.classList.contains('fade-in') || el.classList.contains('fade-left') || el.classList.contains('fade-right'))
+            .indexOf(entry.target) * 100;
+          setTimeout(() => entry.target.classList.add('visible'), delay);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+    animatedEls.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
